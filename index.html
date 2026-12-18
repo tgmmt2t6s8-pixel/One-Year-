@@ -3,222 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pentru Diana ❤️ — Povestea Noastră</title>
+  <title>Pentru Diana ❤️ • Aniversarea Noastră</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #140910;
-      --bg-grad: radial-gradient(circle at top, #361224 0%, #140910 60%, #0b0509 100%);
-      --card: rgba(38, 15, 27, 0.78);
-      --border: rgba(255, 165, 195, 0.25);
-      --accent: #ff6b9d;
-      --accent-soft: #ffd6e5;
-      --text: #fff7fa;
-      --muted: #e3c2ce;
+      --bg-color: #0b0709;
+      --bg-gradient: radial-gradient(circle at top, #240a15, #0b0709 75%);
+      --card-bg: rgba(28, 10, 18, 0.75);
+      --border-color: rgba(235, 110, 150, 0.22);
+      --accent: #eb6e96;
+      --accent-light: #ffd1e0;
+      --text-main: #fff0f5;
+      --text-muted: #d4b4be;
+      --glow: 0 0 20px rgba(235, 110, 150, 0.25);
     }
 
-    body.xmas-part2 {
-      --bg: #0c1f1a;
-      --bg-grad: radial-gradient(circle at top, #2a0d16 0%, #0f2922 55%, #071310 100%);
-      --card: rgba(16, 41, 34, 0.84);
-      --border: rgba(246, 204, 114, 0.36);
-      --accent: #f6cc72;
-      --accent-soft: #fff0c2;
-      --text: #fffaf0;
-      --muted: #d9e6df;
+    body.xmas-mode {
+      --bg-color: #081a17;
+      --bg-gradient: radial-gradient(circle at top, #143632, #081a17 75%);
+      --card-bg: rgba(14, 38, 35, 0.8);
+      --border-color: rgba(245, 200, 107, 0.35);
+      --accent: #f5c86b;
+      --accent-light: #ffeaa8;
+      --text-main: #fffcf5;
+      --text-muted: #d0ded7;
+      --glow: 0 0 25px rgba(245, 200, 107, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Montserrat', sans-serif;
-      color: var(--text);
-      background: var(--bg-grad);
+      color: var(--text-main);
+      background: var(--bg-gradient);
       min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 1.1s ease;
+      transition: background 1s ease;
     }
 
-    #fx-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
+    #snow-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
     }
 
-    /* PIN */
+    /* ================= 1. ECRAN PIN ================= */
     #pin-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at center, #331022, #0d060a);
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; background: #0c0508;
       transition: opacity 0.6s ease;
     }
-    #pin-screen.done { opacity: 0; pointer-events: none; }
+    #pin-screen.hidden { opacity: 0; pointer-events: none; }
 
-    .pin-box {
-      width: 100%;
-      max-width: 350px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      backdrop-filter: blur(12px);
+    .pin-card {
+      width: 100%; max-width: 340px; background: rgba(30, 8, 17, 0.85);
+      border: 1px solid var(--border-color); border-radius: 24px; padding: 28px 20px; text-align: center;
     }
 
-    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0; }
+    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 20px 0; }
     .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); transition: 0.2s; }
-    .pin-dot.on { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .pin-dot.filled { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .shake { animation: shake 0.35s ease; }
 
     .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 240px; margin: 0 auto; }
-    .key {
-      height: 54px; border-radius: 50%; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06); color: var(--text); font-size: 1.15rem; font-weight: 600; cursor: pointer;
+    .key-btn {
+      height: 52px; border-radius: 50%; border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.05); color: var(--text-main); font-size: 1.2rem; cursor: pointer;
     }
-    .key:active { transform: scale(0.93); }
+    .key-btn:active { transform: scale(0.93); background: rgba(235, 110, 150, 0.2); }
 
-    /* APP */
-    #app {
-      position: relative;
-      z-index: 2;
-      max-width: 660px;
-      margin: 0 auto;
-      padding: 26px 16px 84px;
-      display: none;
+    /* ================= 2. SITE-UL ORIGINAL ================= */
+    main {
+      position: relative; z-index: 2; max-width: 660px; margin: 0 auto;
+      padding: 28px 16px 80px; display: none;
     }
-    #app.show { display: block; }
+    main.visible { display: block; }
 
-    .hero { text-align: center; margin-bottom: 22px; }
-    .pill {
+    .hero { text-align: center; margin-bottom: 24px; }
+    .badge {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
-      color: var(--accent-soft); font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+      border: 1px solid var(--border-color); background: rgba(255,255,255,0.05);
+      font-size: 0.75rem; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px;
     }
-    .hero h1 { font-family: 'Great Vibes', cursive; font-size: 3.1rem; font-weight: 400; color: var(--accent-soft); line-height: 1.08; }
-    .hero p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+    .hero h1 { font-family: 'Great Vibes', cursive; font-size: 3.4rem; font-weight: 400; color: var(--accent-light); }
+    .hero p { color: var(--text-muted); font-size: 0.92rem; margin-top: 6px; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px;
-      margin-bottom: 18px;
-      backdrop-filter: blur(12px);
-      transition: background 1s ease, border-color 1s ease;
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35), var(--glow);
     }
-    .title { font-family: 'Playfair Display', serif; font-size: 1.28rem; color: var(--accent-soft); text-align: center; margin-bottom: 14px; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--accent-light); text-align: center; margin-bottom: 14px; }
 
     /* TIMER */
-    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .t-box { background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 14px; padding: 12px 4px; text-align: center; }
-    .t-num { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--accent); font-weight: 700; display: block; }
-    .t-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .t-box { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 6px; text-align: center; }
+    .t-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: bold; color: var(--accent); display: block; }
+    .t-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
 
     /* PLAYER */
-    .player { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .disc {
-      width: 78px; height: 78px; border-radius: 50%;
-      background: conic-gradient(#1a1a1a, #3b3b3b, #141414, #333, #1a1a1a);
-      border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    .player-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .vinyl {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: conic-gradient(#1a1a1a, #333, #111, #2b2b2b, #1a1a1a);
+      border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center;
     }
-    .disc.spin { animation: spin 6s linear infinite; }
-    .song-t { font-weight: 600; color: var(--accent-soft); text-align: center; }
-    .song-a { font-size: 0.82rem; color: var(--muted); text-align: center; }
-    .bar-wrap { width: 100%; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--muted); }
-    .bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden; cursor: pointer; }
-    .bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.15s linear; }
-    .btn {
-      padding: 11px 26px; border-radius: 999px; border: none;
-      background: var(--accent); color: #1b0910; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    .vinyl.spinning { animation: spin 6s linear infinite; }
+    .song-name { font-weight: 600; font-size: 0.95rem; color: var(--accent-light); text-align: center; }
+    .progress-wrap { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--text-muted); }
+    .progress-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.15); border-radius: 999px; cursor: pointer; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
+    .play-btn {
+      padding: 10px 24px; border-radius: 999px; border: none; background: var(--accent);
+      color: #1a080f; font-weight: 700; cursor: pointer;
     }
 
-    /* POZE (aceleasi poze in Partea 1 si Partea 2) */
-    .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .photo { background: #fff9f2; padding: 8px 8px 22px; border-radius: 6px; color: #2b1018; text-align: center; }
-    .photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 3px; display: block; }
-    .photo span { display: block; margin-top: 8px; font-family: 'Great Vibes', cursive; font-size: 1.3rem; }
+    /* POZE */
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .polaroid { background: #fffaf5; padding: 10px 10px 24px; border-radius: 4px; color: #331320; text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,0.3); transform: rotate(-1deg); }
+    .polaroid:nth-child(even) { transform: rotate(1deg); }
+    .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; border-radius: 3px; }
+    .polaroid span { display: block; margin-top: 8px; font-family: 'Great Vibes', cursive; font-size: 1.35rem; }
 
-    /* SCRISORI (aceeasi mecanica, texte schimbate la Update) */
-    .letters-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-    .tab-btn {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06); color: var(--text); font-size: 0.8rem; cursor: pointer;
+    /* SCRISORI */
+    .letter-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+    .tab {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-color);
+      background: transparent; color: var(--text-main); font-size: 0.82rem; cursor: pointer;
     }
-    .tab-btn.active { background: var(--accent); color: #1a0910; font-weight: 700; }
-    .letter-box {
-      background: rgba(255, 250, 244, 0.95); color: #260e14;
-      border-radius: 16px; padding: 18px; line-height: 1.65; font-size: 0.92rem;
+    .tab.active { background: var(--accent); color: #1a080f; font-weight: 700; border-color: var(--accent); }
+    .letter-paper {
+      background: rgba(255, 248, 242, 0.95); color: #29101c; border-radius: 14px;
+      padding: 20px; line-height: 1.65; font-size: 0.92rem; min-height: 180px;
     }
-    .letter-sign { margin-top: 12px; font-family: 'Great Vibes', cursive; font-size: 1.7rem; color: #9c1c3b; text-align: right; }
+    .sign { margin-top: 14px; font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: #9c2243; text-align: right; }
 
-    /* SURPRIZE / MOTIVE (aceeasi mecanica) */
-    .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .item-btn {
-      padding: 12px 6px; border-radius: 14px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05); color: var(--text); cursor: pointer; font-size: 0.82rem;
+    /* ================= 3. BUTONUL FA UPDATE ================= */
+    .update-section {
+      text-align: center; border-style: dashed; border-color: var(--accent);
     }
-    .item-btn.open { border-color: var(--accent); background: rgba(255,255,255,0.14); }
-    .item-msg { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.28); text-align: center; font-size: 0.88rem; }
-
-    /* UPDATE FINAL */
-    .update-wrap { text-align: center; border-style: dashed; border-width: 1.5px; }
     .update-btn {
-      padding: 14px 32px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, #ff5d8f, #f6cc72);
-      color: #17080e; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 8px;
+      margin-top: 10px; padding: 14px 32px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, var(--accent), #ff9ebc);
+      color: #1c0a13; font-weight: 800; font-size: 1rem; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(235, 110, 150, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .progress-box { display: none; margin-top: 14px; }
-    .progress-box.show { display: block; }
-    .p-bar { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
-    .p-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff5d8f, #f6cc72); transition: width 0.25s ease; }
-    .p-txt { margin-top: 8px; font-size: 0.84rem; color: var(--accent-soft); }
+    .update-btn:active { transform: scale(0.95); }
 
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+    @keyframes shake { 0%,100% {transform:translateX(0)} 25% {transform:translateX(-6px)} 75% {transform:translateX(6px)} }
   </style>
 </head>
 <body>
-  <canvas id="fx-canvas"></canvas>
 
-  <!-- PIN -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- ECRAN PIN -->
   <div id="pin-screen">
-    <div class="pin-box">
-      <div id="lock-tap" style="font-size:2.3rem;cursor:pointer;" title="5 tap-uri pentru test">🔐</div>
-      <h2 style="font-family:'Playfair Display',serif;color:var(--accent-soft);margin-top:6px;">Codul Nostru</h2>
-      <p style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Introdu PIN-ul (1310)</p>
-      <div class="pin-dots" id="dots">
-        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-      </div>
+    <div class="pin-card">
+      <h2 style="font-family:'Playfair Display',serif;color:var(--accent-light);">Acces Secret</h2>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin:6px 0 16px;">Introdu PIN-ul aniversării (1310)</p>
+      <div class="pin-dots" id="dots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
       <div class="keypad">
-        <button class="key" onclick="addPin('1')">1</button><button class="key" onclick="addPin('2')">2</button><button class="key" onclick="addPin('3')">3</button>
-        <button class="key" onclick="addPin('4')">4</button><button class="key" onclick="addPin('5')">5</button><button class="key" onclick="addPin('6')">6</button>
-        <button class="key" onclick="addPin('7')">7</button><button class="key" onclick="addPin('8')">8</button><button class="key" onclick="addPin('9')">9</button>
-        <button class="key" onclick="pin='';drawDots()">C</button><button class="key" onclick="addPin('0')">0</button><button class="key" onclick="pin=pin.slice(0,-1);drawDots()">⌫</button>
+        <button class="key-btn" onclick="press('1')">1</button><button class="key-btn" onclick="press('2')">2</button><button class="key-btn" onclick="press('3')">3</button>
+        <button class="key-btn" onclick="press('4')">4</button><button class="key-btn" onclick="press('5')">5</button><button class="key-btn" onclick="press('6')">6</button>
+        <button class="key-btn" onclick="press('7')">7</button><button class="key-btn" onclick="press('8')">8</button><button class="key-btn" onclick="press('9')">9</button>
+        <button class="key-btn" onclick="clearPin()">C</button><button class="key-btn" onclick="press('0')">0</button><button class="key-btn" onclick="backspace()">⌫</button>
       </div>
     </div>
   </div>
 
-  <!-- SITE -->
-  <main id="app">
+  <!-- SITE-UL ORIGINAL -->
+  <main id="main-content">
     <header class="hero">
-      <div class="pill" id="part-pill">Partea 1 • Povestea Noastră</div>
-      <h1 id="hero-title">Pentru Diana</h1>
-      <p id="hero-sub">Din 13 octombrie 2025, fiecare zi cu tine are o poveste aparte.</p>
+      <div class="badge" id="badge-txt">Aniversarea Noastră • 1 An</div>
+      <h1 id="title-txt">Pentru Diana</h1>
+      <p id="subtitle-txt">Fiecare zi din ultimul an a fost un cadou. Iată colțul nostru.</p>
     </header>
 
-    <!-- 1. CRONOMETRU -->
+    <!-- CRONOMETRU -->
     <section class="card">
-      <h3 class="title">Timpul Nostru</h3>
+      <h3 class="sec-title">Timpul Nostru Împreună</h3>
       <div class="timer">
         <div class="t-box"><span class="t-num" id="d">0</span><span class="t-lbl">Zile</span></div>
         <div class="t-box"><span class="t-num" id="h">0</span><span class="t-lbl">Ore</span></div>
@@ -227,248 +192,191 @@
       </div>
     </section>
 
-    <!-- 2. PLAYER -->
-    <section class="card" id="player-sec">
-      <h3 class="title">Muzica</h3>
-      <div class="player">
-        <div class="disc" id="disc">🎵</div>
-        <div class="song-t" id="song-title">Melodia Noastră Inițială</div>
-        <div class="song-a" id="song-artist">Partea 1 • Diana & Felix</div>
-        <div class="bar-wrap">
-          <span id="t-cur">0:00</span>
-          <div class="bar" id="bar"><div class="bar-fill" id="bar-fill"></div></div>
-          <span id="t-dur">0:00</span>
+    <!-- PLAYER -->
+    <section class="card" id="player-card">
+      <h3 class="sec-title">Coloana Noastră Sonoră</h3>
+      <div class="player-box">
+        <div class="vinyl" id="vinyl">🎵</div>
+        <div class="song-name" id="song-label">Leo de la Roșiori – Prism</div>
+        <div class="progress-wrap">
+          <span id="cur-time">0:00</span>
+          <div class="progress-bar" id="prog-bar"><div class="progress-fill" id="prog-fill"></div></div>
+          <span id="tot-time">0:00</span>
         </div>
-        <button class="btn" id="play-btn" onclick="toggleAudio()">▶ Play</button>
+        <button class="play-btn" id="play-btn" onclick="togglePlay()">▶ Pornește Muzica</button>
       </div>
-      <audio id="audio" src="melodie-initiala.mp3" preload="auto"></audio>
+      <audio id="audio" src="melodie.mp3" preload="auto"></audio>
     </section>
 
-    <!-- 3. MOTIVE / SURPRIZE -->
+    <!-- GALERIE FOTO -->
     <section class="card">
-      <h3 class="title" id="items-title">Surprize Mici</h3>
-      <div class="items" id="items-grid"></div>
-      <div class="item-msg" id="item-msg">Apasă pe un card ca să citești mesajul.</div>
+      <h3 class="sec-title">Amintirile Noastre</h3>
+      <div class="photo-grid">
+        <div class="polaroid"><img src="poza1.jpg" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'"><span>Noi</span></div>
+        <div class="polaroid"><img src="poza2.jpg" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80'"><span>Zâmbete</span></div>
+        <div class="polaroid"><img src="poza3.jpg" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80'"><span>Clipa</span></div>
+        <div class="polaroid"><img src="poza4.jpg" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80'"><span>Mereu</span></div>
+      </div>
     </section>
 
-    <!-- 4. POZE (aceleasi poze in ambele parti) -->
+    <!-- SCRISORI -->
     <section class="card">
-      <h3 class="title">Amintirile Noastre</h3>
-      <div class="photos">
-        <div class="photo"><img src="poza1.jpg" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'"><span>Noi doi</span></div>
-        <div class="photo"><img src="poza2.jpg" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80'"><span>Împreună</span></div>
-        <div class="photo"><img src="poza3.jpg" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80'"><span>Amintiri</span></div>
-        <div class="photo"><img src="poza4.jpg" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80'"><span>Mereu</span></div>
+      <h3 class="sec-title">Scrisorile Tale</h3>
+      <div class="letter-tabs">
+        <button class="tab active" onclick="switchLetter(0, this)">1</button>
+        <button class="tab" onclick="switchLetter(1, this)">2</button>
+        <button class="tab" onclick="switchLetter(2, this)">3</button>
       </div>
+      <div class="letter-paper" id="letter-content"></div>
     </section>
 
-    <!-- 5. SCRISORI (aceeasi mecanica, continut de Craciun dupa Update) -->
-    <section class="card">
-      <h3 class="title" id="letters-title">Scrisorile Tale</h3>
-      <div class="letters-tabs">
-        <button class="tab-btn active" onclick="pickLetter(0, this)">Scrisoarea 1</button>
-        <button class="tab-btn" onclick="pickLetter(1, this)">Scrisoarea 2</button>
-        <button class="tab-btn" onclick="pickLetter(2, this)">Scrisoarea 3</button>
-      </div>
-      <div class="letter-box" id="letter-box"></div>
-    </section>
-
-    <!-- 6. FINAL: BUTONUL DA UPDATE -->
-    <section class="card update-wrap" id="update-sec">
-      <h3 class="title" id="upd-title">Finalul Părții 1</h3>
-      <p style="font-size:0.86rem;color:var(--muted);" id="upd-sub">Ai ajuns la capăt. Apasă mai jos pentru partea a doua de Crăciun.</p>
-      <button class="update-btn" id="upd-btn" onclick="runUpdate()">Dă Update</button>
-      <div class="progress-box" id="p-box">
-        <div class="p-bar"><div class="p-fill" id="p-fill"></div></div>
-        <div class="p-txt" id="p-txt">Se actualizează...</div>
-      </div>
+    <!-- BUTONUL FA UPDATE (TRANSFORMA SITE-UL IN CRACIUN) -->
+    <section class="card update-section">
+      <h3 class="sec-title" id="upd-head">Surpriza de Final</h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);" id="upd-sub">Ai ajuns la sfârșitul poveștii de un an. Dar mai urmează ceva.</p>
+      <button class="update-btn" id="upd-btn" onclick="triggerUpdate()">✨ Fă Update</button>
     </section>
   </main>
 
   <script>
-    const PIN_CODE = "1310";
-    let pin = "", taps = 0, isXmas = false, letterIdx = 0;
+    const CORRECT_PIN = "1310";
+    let inputPin = "";
+    let isXmas = false;
+    let activeLetter = 0;
 
-    document.getElementById("lock-tap").onclick = () => { if (++taps >= 5) openApp(); };
-    function addPin(n) {
-      if (pin.length >= 4) return;
-      pin += n; drawDots();
-      if (pin.length === 4) {
-        if (pin === PIN_CODE) setTimeout(openApp, 180);
-        else {
-          const d = document.getElementById("dots");
-          d.classList.add("shake");
-          setTimeout(() => { d.classList.remove("shake"); pin = ""; drawDots(); }, 380);
+    // Conținut Original (1 an)
+    const origLetters = [
+      "Draga mea Diana, primul nostru an a fost un vis. Îți mulțumesc pentru fiecare zi în care m-ai făcut să zâmbesc și pentru tot ce am construit împreună.",
+      "Diana, nu există cuvinte să descriu cât de mult însemni pentru mine. Ești sprijinul meu, fericirea mea și locul meu preferat de pe pământ.",
+      "Iubirea mea, am creat acest site ca să rămână scrisă povestea noastră. Dar un an este doar începutul. Te iubesc enorm!"
+    ];
+
+    // Conținut Crăciun (după Update)
+    const xmasLetters = [
+      "Crăciun Fericit, Diana! A venit update-ul de iarnă și, sincer, cel mai frumos cadou de sub brad îl am deja de un an: pe tine.",
+      "De sărbători, îți mulțumesc că îmi ții mereu de cald în suflet. Lângă tine, orice zi de iarnă devine magică și plină de lumină.",
+      "Iubirea mea, în prag de sărbători privesc în urmă și știu un singur lucru: vreau să rămânem mereu exact așa, tu cu mine de mână, prin toate iernile care vor veni."
+    ];
+
+    function press(n) {
+      if (inputPin.length >= 4) return;
+      inputPin += n;
+      renderDots();
+      if (inputPin.length === 4) {
+        if (inputPin === CORRECT_PIN) {
+          setTimeout(showSite, 150);
+        } else {
+          document.getElementById('dots').classList.add('shake');
+          setTimeout(() => { document.getElementById('dots').classList.remove('shake'); clearPin(); }, 400);
         }
       }
     }
-    function drawDots() {
-      document.querySelectorAll(".pin-dot").forEach((el, i) => el.classList.toggle("on", i < pin.length));
+    function backspace() { inputPin = inputPin.slice(0, -1); renderDots(); }
+    function clearPin() { inputPin = ""; renderDots(); }
+    function renderDots() {
+      document.querySelectorAll('.pin-dot').forEach((d, i) => d.classList.toggle('filled', i < inputPin.length));
     }
-    function openApp() {
-      document.getElementById("pin-screen").classList.add("done");
-      setTimeout(() => { document.getElementById("pin-screen").style.display = "none"; }, 600);
-      document.getElementById("app").classList.add("show");
+    function showSite() {
+      document.getElementById('pin-screen').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('pin-screen').style.display = 'none';
+        document.getElementById('main-content').classList.add('visible');
+      }, 500);
     }
 
+    // Cronometru din 13 Octombrie 2025
     const start = new Date("2025-10-13T00:00:00").getTime();
     setInterval(() => {
       const diff = Math.max(0, Date.now() - start);
-      document.getElementById("d").textContent = Math.floor(diff / 86400000);
-      document.getElementById("h").textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
-      document.getElementById("m").textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
-      document.getElementById("s").textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
+      document.getElementById('d').textContent = Math.floor(diff / 86400000);
+      document.getElementById('h').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
     }, 1000);
 
-    const content = {
-      part1: {
-        items: [
-          { lbl: "🌷 Ziua 1", msg: "De când ai apărut tu, totul are mai mult sens." },
-          { lbl: "✨ Zâmbet", msg: "Zâmbetul tău e preferatul meu din toată lumea." },
-          { lbl: "❤️ Promisiune", msg: "Mereu lângă tine, la bine și la greu." }
-        ],
-        letters: [
-          "Draga mea Diana,\n\nAm vrut să păstrez aici începutul nostru. Fiecare zi cu tine m-a făcut să îmi dau seama cât de norocos sunt că te am.",
-          "Diana,\n\nÎți mulțumesc pentru răbdare, pentru glume, pentru momentele simple în care doar stăm și ne înțelegem din priviri.",
-          "Iubirea mea,\n\nPovestea noastră abia a început. Dar înainte să închizi pagina, am pregătit ceva nou pentru tine."
-        ]
-      },
-      part2: {
-        items: [
-          { lbl: "🎄 Ajun", msg: "Cel mai frumos brad e tot lângă tine, Diana." },
-          { lbl: "❄️ Zăpadă", msg: "Chiar dacă e frig afară, mâna ta îmi ține de cald." },
-          { lbl: "🎁 Cadou", msg: "Nu-mi trebuie nimic sub brad cât timp te am pe tine." }
-        ],
-        letters: [
-          "Crăciun Fericit, Diana,\n\nA venit update-ul de iarnă și, sincer, tot ce îmi doresc de sărbători e să te strâng în brațe și să rămânem exact așa.",
-          "De Crăciun,\n\nÎți scriu lumina asta de sărbători ca să-ți amintesc că ești cel mai frumos lucru care mi s-a întâmplat în anul ăsta.",
-          "Tu cu mine de mână,\n\nSă avem un Crăciun liniștit, cu zăpadă, colinde și multe seri în care să râdem împreună până târziu."
-        ]
-      }
-    };
-
-    function renderItems() {
-      const data = isXmas ? content.part2.items : content.part1.items;
-      const grid = document.getElementById("items-grid");
-      grid.innerHTML = "";
-      data.forEach((it) => {
-        const b = document.createElement("button");
-        b.className = "item-btn";
-        b.textContent = it.lbl;
-        b.onclick = () => {
-          b.classList.add("open");
-          document.getElementById("item-msg").textContent = it.msg;
-        };
-        grid.appendChild(b);
-      });
+    // Scrisori
+    function switchLetter(idx, btn) {
+      activeLetter = idx;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const list = isXmas ? xmasLetters : origLetters;
+      document.getElementById('letter-content').innerHTML = `<strong>${isXmas ? "🎄 Crăciun Fericit 🎄" : "❤️ Povestea Noastră ❤️"}</strong><br><br>${list[idx]}<div class="sign">Al tău, Felix ❤️</div>`;
     }
+    switchLetter(0, document.querySelector('.tab'));
 
-    function pickLetter(idx, btn) {
-      letterIdx = idx;
-      document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const list = isXmas ? content.part2.letters : content.part1.letters;
-      const txt = list[idx].replace(/\n/g, "<br>");
-      document.getElementById("letter-box").innerHTML = `${txt}<div class="letter-sign">Al tău, Felix ❤️</div>`;
-    }
-
-    renderItems();
-    pickLetter(0, document.querySelector(".tab-btn"));
-
-    const audio = document.getElementById("audio");
-    const playBtn = document.getElementById("play-btn");
-    const disc = document.getElementById("disc");
-    const barFill = document.getElementById("bar-fill");
-    const fmt = (t) => !isFinite(t) ? "0:00" : `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
-
-    function toggleAudio() {
+    // Audio
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('play-btn');
+    const vinyl = document.getElementById('vinyl');
+    function togglePlay() {
       if (audio.paused) {
         audio.play().catch(() => {});
         playBtn.textContent = "⏸ Pauză";
-        disc.classList.add("spin");
+        vinyl.classList.add('spinning');
       } else {
         audio.pause();
-        playBtn.textContent = "▶ Play";
-        disc.classList.remove("spin");
+        playBtn.textContent = "▶ Pornește Muzica";
+        vinyl.classList.remove('spinning');
       }
     }
     audio.ontimeupdate = () => {
       if (audio.duration) {
-        barFill.style.width = (audio.currentTime / audio.duration) * 100 + "%";
-        document.getElementById("t-cur").textContent = fmt(audio.currentTime);
-        document.getElementById("t-dur").textContent = fmt(audio.duration);
+        document.getElementById('prog-fill').style.width = (audio.currentTime / audio.duration) * 100 + "%";
+        document.getElementById('cur-time').textContent = formatTime(audio.currentTime);
+        document.getElementById('tot-time').textContent = formatTime(audio.duration);
       }
     };
-    document.getElementById("bar").onclick = (e) => {
+    document.getElementById('prog-bar').onclick = (e) => {
       if (!audio.duration) return;
-      const r = e.currentTarget.getBoundingClientRect();
-      audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+      audio.currentTime = ((e.clientX - e.currentTarget.getBoundingClientRect().left) / e.currentTarget.offsetWidth) * audio.duration;
     };
+    function formatTime(t) { return `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`; }
 
-    function runUpdate() {
-      if (isXmas) return window.scrollTo({ top: 0, behavior: "smooth" });
-      const btn = document.getElementById("upd-btn");
-      const box = document.getElementById("p-box");
-      const fill = document.getElementById("p-fill");
-      const txt = document.getElementById("p-txt");
-      btn.disabled = true;
-      box.classList.add("show");
-
-      const steps = [[30, "Se încarcă Partea 2..."], [70, "Se schimbă scrisorile pe Crăciun..."], [100, "Se pornește Rates - Tu cu mine de mână..."]];
-      let i = 0;
-      const iv = setInterval(() => {
-        fill.style.width = steps[i][0] + "%";
-        txt.textContent = steps[i][1];
-        i++;
-        if (i === steps.length) {
-          clearInterval(iv);
-          activatePart2();
-        }
-      }, 550);
-    }
-
-    function activatePart2() {
+    // MAGIA DE UPDATE --> CRACIUN
+    function triggerUpdate() {
+      if (isXmas) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       isXmas = true;
-      document.body.classList.add("xmas-part2");
-      document.getElementById("part-pill").textContent = "Partea 2 • Ediția de Crăciun 🎄";
-      document.getElementById("hero-title").textContent = "Crăciun Fericit, Diana";
-      document.getElementById("hero-sub").textContent = "Aceleași amintiri, aceeași poveste — acum în haine de sărbătoare.";
-      document.getElementById("items-title").textContent = "Surprize de Crăciun";
-      document.getElementById("letters-title").textContent = "Scrisorile de Crăciun";
-      document.getElementById("song-title").textContent = "Tu cu mine de mână";
-      document.getElementById("song-artist").textContent = "Rates • Partea 2";
-      document.getElementById("upd-title").textContent = "Update Complet 🎄";
-      document.getElementById("upd-sub").textContent = "Ești în Partea 2. Sus te așteaptă melodia de la Rates.";
-      document.getElementById("upd-btn").disabled = false;
-      document.getElementById("upd-btn").textContent = "Mergi sus ↑";
+      document.body.classList.add('xmas-mode');
 
-      renderItems();
-      pickLetter(0, document.querySelector(".tab-btn"));
+      document.getElementById('badge-txt').textContent = "Ediția de Crăciun • Tu cu mine de mână";
+      document.getElementById('title-txt').textContent = "Crăciun Fericit, Diana";
+      document.getElementById('subtitle-txt').textContent = "Aceleași amintiri, aceeași iubire — acum în haine de sărbătoare.";
+      document.getElementById('song-label').textContent = "Rareș – Tu cu mine de mână";
+      document.getElementById('upd-head').textContent = "Update Finalizat! 🎄❤️";
+      document.getElementById('upd-sub').textContent = "Site-ul este acum în modul de Crăciun. Melodia s-a schimbat sus.";
+      document.getElementById('upd-btn').textContent = "↑ Mergi sus";
 
+      // Reîncarcă scrisorile pe Crăciun
+      switchLetter(activeLetter, document.querySelectorAll('.tab')[activeLetter]);
+
+      // Schimbă melodia cu cea de la Rareș
       audio.pause();
       audio.src = "rates-tu-cu-mine-de-mana.mp3";
       audio.load();
       audio.play().then(() => {
         playBtn.textContent = "⏸ Pauză";
-        disc.classList.add("spin");
+        vinyl.classList.add('spinning');
       }).catch(() => {});
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Particule: inimioare in Partea 1 -> ninsoare in Partea 2
-    const c = document.getElementById("fx-canvas"), ctx = c.getContext("2d");
+    // Ninsoare subtilă
+    const c = document.getElementById('snow-canvas'), ctx = c.getContext('2d');
     let w = c.width = innerWidth, h = c.height = innerHeight;
     onresize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-    const pts = Array.from({ length: 55 }, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*3+1.5, s: Math.random()*1+0.5 }));
+    const pts = Array.from({length: 50}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2.5+1, s:Math.random()*1+0.3}));
     (function loop() {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = isXmas ? "rgba(255,250,240,0.85)" : "rgba(255,130,175,0.45)";
-      for (const p of pts) {
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = isXmas ? "rgba(255,250,240,0.8)" : "rgba(235,110,150,0.25)";
+      pts.forEach(p => {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
-        p.y += p.s * (isXmas ? 1.7 : 0.9);
-        if (p.y > h) { p.y = -6; p.x = Math.random()*w; }
-      }
+        p.y += p.s * (isXmas ? 1.5 : 0.5);
+        if (p.y > h) { p.y = -5; p.x = Math.random()*w; }
+      });
       requestAnimationFrame(loop);
     })();
   </script>
