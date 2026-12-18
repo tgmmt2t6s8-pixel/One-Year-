@@ -1,384 +1,1142 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pentru Diana ❤️ • Aniversarea Noastră</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #0b0709;
-      --bg-gradient: radial-gradient(circle at top, #240a15, #0b0709 75%);
-      --card-bg: rgba(28, 10, 18, 0.75);
-      --border-color: rgba(235, 110, 150, 0.22);
-      --accent: #eb6e96;
-      --accent-light: #ffd1e0;
-      --text-main: #fff0f5;
-      --text-muted: #d4b4be;
-      --glow: 0 0 20px rgba(235, 110, 150, 0.25);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Surpriză pentru Tine ♥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Great+Vibes&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            font-family: 'Fredoka', sans-serif;
+            background-color: #fde8ed;
+            color: #5a3e43;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 1s ease, color 1s ease;
+        }
 
-    body.xmas-mode {
-      --bg-color: #081a17;
-      --bg-gradient: radial-gradient(circle at top, #143632, #081a17 75%);
-      --card-bg: rgba(14, 38, 35, 0.8);
-      --border-color: rgba(245, 200, 107, 0.35);
-      --accent: #f5c86b;
-      --accent-light: #ffeaa8;
-      --text-main: #fffcf5;
-      --text-muted: #d0ded7;
-      --glow: 0 0 25px rgba(245, 200, 107, 0.35);
-    }
+        body.love-dark-mode {
+            background-color: #1a080c;
+            color: #ffd1dc;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
-      background: var(--bg-gradient);
-      min-height: 100vh;
-      transition: background 1s ease;
-    }
+        body.xmas-mode {
+            background-color: #0b221c;
+            color: #fff3d6;
+        }
 
-    #snow-canvas {
-      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
-    }
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            display: none;
+        }
+        body.xmas-mode #snow-canvas { display: block; }
 
-    /* ================= 1. ECRAN PIN ================= */
-    #pin-screen {
-      position: fixed; inset: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px; background: #0c0508;
-      transition: opacity 0.6s ease;
-    }
-    #pin-screen.hidden { opacity: 0; pointer-events: none; }
+        .screen { 
+            display: none; 
+            width: 100%; 
+            max-width: 600px; 
+            padding: 20px; 
+            text-align: center; 
+            position: relative; 
+            z-index: 10; 
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .screen.active { display: block; }
 
-    .pin-card {
-      width: 100%; max-width: 340px; background: rgba(30, 8, 17, 0.85);
-      border: 1px solid var(--border-color); border-radius: 24px; padding: 28px 20px; text-align: center;
-    }
+        .music-toggle-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: #d86b81;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 100;
+            border: 2px solid #fff;
+            transition: transform 0.2s, background-color 0.4s;
+        }
+        body.xmas-mode .music-toggle-btn { background: #c92a42; border-color: #f7d070; }
+        .music-toggle-btn:active { transform: scale(0.9); }
+        .music-toggle-btn.playing { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(216, 107, 129, 0.7); } 70% { box-shadow: 0 0 0 12px rgba(216, 107, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(216, 107, 129, 0); } }
 
-    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 20px 0; }
-    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); transition: 0.2s; }
-    .pin-dot.filled { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .shake { animation: shake 0.35s ease; }
+        .rules-card {
+            background: #fff5f7;
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(216, 107, 129, 0.15);
+            text-align: center;
+        }
+        .rules-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d86b81;
+            margin-bottom: 15px;
+        }
+        .rules-list {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+            display: inline-block;
+        }
+        .rules-list li {
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #6a4a50;
+            line-height: 1.3;
+        }
 
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 240px; margin: 0 auto; }
-    .key-btn {
-      height: 52px; border-radius: 50%; border: 1px solid var(--border-color);
-      background: rgba(255,255,255,0.05); color: var(--text-main); font-size: 1.2rem; cursor: pointer;
-    }
-    .key-btn:active { transform: scale(0.93); background: rgba(235, 110, 150, 0.2); }
+        .pin-container {
+            background: #fff5f7;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .pin-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .photo-frame-single {
+            width: 100px;
+            height: 100px;
+            border: 4px solid #ffb6c1;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 15px rgba(216, 107, 129, 0.3);
+        }
+        .pin-title { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: #d86b81; }
+        .pin-subtitle { font-size: 0.85rem; color: #e74c3c; margin-top: 5px; font-weight: 600; min-height: 20px; }
+        
+        .pin-dots { display: flex; justify-content: center; gap: 6px; margin: 20px 0; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #d86b81; }
+        .dot.filled { background: #d86b81; }
 
-    /* ================= 2. SITE-UL ORIGINAL ================= */
-    main {
-      position: relative; z-index: 2; max-width: 660px; margin: 0 auto;
-      padding: 28px 16px 80px; display: none;
-    }
-    main.visible { display: block; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 250px; margin: 0 auto; }
+        .key {
+            background: #fff; border: 1px solid #ffd1dc; padding: 12px; border-radius: 15px;
+            font-size: 1.2rem; font-weight: 600; color: #d86b81; cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            user-select: none;
+        }
+        .key:active { transform: scale(0.95); }
+        .key.disabled { opacity: 0.5; pointer-events: none; }
 
-    .hero { text-align: center; margin-bottom: 24px; }
-    .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--border-color); background: rgba(255,255,255,0.05);
-      font-size: 0.75rem; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px;
-    }
-    .hero h1 { font-family: 'Great Vibes', cursive; font-size: 3.4rem; font-weight: 400; color: var(--accent-light); }
-    .hero p { color: var(--text-muted); font-size: 0.92rem; margin-top: 6px; }
+        .gifts-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            margin-top: 40px; 
+        }
+        .gift-box {
+            background: #fff; 
+            border-radius: 20px; 
+            padding: 15px 12px; 
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(216, 107, 129, 0.15); 
+            transition: all 0.3s ease;
+        }
+        .gift-box:hover { transform: translateY(-10px) scale(1.05); }
+        .gift-icon { font-size: 3rem; }
 
-    .card {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 20px; padding: 22px; margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35), var(--glow);
-    }
-    .sec-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--accent-light); text-align: center; margin-bottom: 14px; }
+        .music-card {
+            background: #fff5f7;
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(216, 107, 129, 0.15);
+            text-align: center;
+        }
+        body.xmas-mode .music-card {
+            background: rgba(20, 56, 46, 0.9);
+            border: 1px solid rgba(247, 208, 112, 0.45);
+        }
 
-    /* TIMER */
-    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .t-box { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 6px; text-align: center; }
-    .t-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: bold; color: var(--accent); display: block; }
-    .t-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+        .vinyl { 
+            width: 140px; 
+            height: 140px; 
+            background: #111; 
+            border-radius: 50%; 
+            margin: 15px auto; 
+            border: 6px solid #222; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            position: relative;
+        }
+        .vinyl.spinning { animation: spin 5s linear infinite; }
+        
+        .vinyl-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-image: url('IMG_3965.jpeg');
+            background-size: cover;
+            background-position: center;
+            border: 3px solid #ff8da1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+        body.xmas-mode .vinyl-cover { border-color: #f7d070; }
 
-    /* PLAYER */
-    .player-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .vinyl {
-      width: 82px; height: 82px; border-radius: 50%;
-      background: conic-gradient(#1a1a1a, #333, #111, #2b2b2b, #1a1a1a);
-      border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center;
-    }
-    .vinyl.spinning { animation: spin 6s linear infinite; }
-    .song-name { font-weight: 600; font-size: 0.95rem; color: var(--accent-light); text-align: center; }
-    .progress-wrap { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--text-muted); }
-    .progress-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.15); border-radius: 999px; cursor: pointer; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s linear; }
-    .play-btn {
-      padding: 10px 24px; border-radius: 999px; border: none; background: var(--accent);
-      color: #1a080f; font-weight: 700; cursor: pointer;
-    }
+        .vinyl-inner { 
+            width: 20px; 
+            height: 20px; 
+            background: #111; 
+            border-radius: 50%; 
+            border: 2px solid #fff; 
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* POZE */
-    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .polaroid { background: #fffaf5; padding: 10px 10px 24px; border-radius: 4px; color: #331320; text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,0.3); transform: rotate(-1deg); }
-    .polaroid:nth-child(even) { transform: rotate(1deg); }
-    .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; border-radius: 3px; }
-    .polaroid span { display: block; margin-top: 8px; font-family: 'Great Vibes', cursive; font-size: 1.35rem; }
+        .song-title { font-size: 1.1rem; font-weight: 600; color: #d86b81; margin-top: 10px; }
+        .song-artist { font-size: 0.9rem; color: #888; margin-bottom: 15px; }
+        body.xmas-mode .song-title { color: #f7d070; }
+        body.xmas-mode .song-artist { color: #d9ece4; }
 
-    /* SCRISORI */
-    .letter-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
-    .tab {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-color);
-      background: transparent; color: var(--text-main); font-size: 0.82rem; cursor: pointer;
-    }
-    .tab.active { background: var(--accent); color: #1a080f; font-weight: 700; border-color: var(--accent); }
-    .letter-paper {
-      background: rgba(255, 248, 242, 0.95); color: #29101c; border-radius: 14px;
-      padding: 20px; line-height: 1.65; font-size: 0.92rem; min-height: 180px;
-    }
-    .sign { margin-top: 14px; font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: #9c2243; text-align: right; }
+        .progress-wrapper {
+            width: 100%;
+            padding: 12px 0;
+            cursor: pointer;
+            touch-action: none;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ffd1dc;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #d86b81;
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+        body.xmas-mode .progress-bar { background: rgba(247, 208, 112, 0.25); }
+        body.xmas-mode .progress-fill { background: #f7d070; }
+        .time-stamps {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #b06d7b;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+        body.xmas-mode .time-stamps { color: #f7d070; }
 
-    /* ================= 3. BUTONUL FA UPDATE ================= */
-    .update-section {
-      text-align: center; border-style: dashed; border-color: var(--accent);
-    }
-    .update-btn {
-      margin-top: 10px; padding: 14px 32px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, var(--accent), #ff9ebc);
-      color: #1c0a13; font-weight: 800; font-size: 1rem; cursor: pointer;
-      box-shadow: 0 4px 15px rgba(235, 110, 150, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .update-btn:active { transform: scale(0.95); }
+        .player-controls { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 10px; margin-bottom: 12px; }
+        .btn-control {
+            background: #ffe4e8; border: none; color: #d86b81; border-radius: 50%;
+            width: 50px; height: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05); transition: 0.2s;
+        }
+        .btn-control.play-btn { width: 60px; height: 60px; background: #d86b81; color: #fff; font-size: 1.5rem; }
+        body.xmas-mode .btn-control { background: rgba(247, 208, 112, 0.2); color: #f7d070; }
+        body.xmas-mode .btn-control.play-btn { background: #c92a42; color: #fff3d6; }
+        .btn-control:active { transform: scale(0.9); }
 
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes shake { 0%,100% {transform:translateX(0)} 25% {transform:translateX(-6px)} 75% {transform:translateX(6px)} }
-  </style>
+        .hint-text { font-size: 0.85rem; color: #b06d7b; font-style: italic; margin-top: 8px; font-weight: 600; }
+        
+        .btn-next-step {
+            margin-top: 20px;
+            background: #d86b81;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(216, 107, 129, 0.3);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        .btn-next-step:active { transform: scale(0.95); }
+
+        .btn-update-xmas {
+            margin-top: 22px;
+            background: linear-gradient(135deg, #c92a42, #e09f3e);
+            color: #fffdf5;
+            border: 2px solid #ffe599;
+            padding: 14px 32px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1.08rem;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(201, 42, 66, 0.45);
+            transition: transform 0.2s;
+        }
+        .btn-update-xmas:active { transform: scale(0.95); }
+
+        .envelope-container { position: relative; margin-top: 50px; }
+        .click-hint {
+            font-size: 1.1rem;
+            color: #d86b81;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: bounce 1.5s infinite;
+            transition: opacity 0.3s;
+        }
+        body.xmas-mode .click-hint { color: #f7d070; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background-color: #e28296;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+        body.xmas-mode .envelope-wrapper { background-color: #a82438; }
+
+        .envelope-back {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #d47388; border-radius: 8px; z-index: 1;
+        }
+        body.xmas-mode .envelope-back { background-color: #8f1d2e; }
+
+        .letter {
+            position: absolute;
+            bottom: 10px; left: 15px; width: 250px; height: 160px;
+            background: #ffffff; border-radius: 8px; padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: transform 0.8s ease 0.4s, z-index 0.1s linear 0.4s, height 0.4s ease 0.8s;
+            z-index: 2; overflow: hidden; text-align: left;
+        }
+
+        .letter p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15rem; line-height: 1.4; color: #4a3337;
+        }
+
+        .envelope-pocket {
+            position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+            border-left: 140px solid #e07d92; border-right: 140px solid #e07d92;
+            border-top: 95px solid transparent; border-bottom: 85px solid #d86f85;
+            border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; z-index: 3;
+        }
+        body.xmas-mode .envelope-pocket {
+            border-left-color: #b52a3f; border-right-color: #b52a3f; border-bottom-color: #961f31;
+        }
+
+        .envelope-flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-top: 105px solid #c86379;
+            transform-origin: top; transition: transform 0.5s ease; z-index: 4;
+        }
+        body.xmas-mode .envelope-flap { border-top-color: #d4a13a; }
+
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .letter { transform: translateY(-160px); z-index: 5; height: 280px; overflow-y: auto; }
+
+        .theme-card {
+            background: #fff5f7;
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(216, 107, 129, 0.15);
+            transition: background 1s ease, border-color 1s ease;
+        }
+
+        body.love-dark-mode .theme-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        body.xmas-mode .theme-card {
+            background: rgba(20, 56, 46, 0.85);
+            border: 1px solid rgba(247, 208, 112, 0.45);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-title { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #d86b81; margin-bottom: 15px; }
+        body.love-dark-mode .theme-title { color: #ff8da1; }
+        body.xmas-mode .theme-title { color: #f7d070; }
+
+        .theme-text { font-size: 1.1rem; line-height: 1.6; color: #5a3e43; }
+        body.love-dark-mode .theme-text { color: #ffd1dc; }
+        body.xmas-mode .theme-text { color: #fff3d6; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 8px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, background 0.3s;
+            cursor: pointer;
+        }
+        .gallery-card:active { transform: scale(0.96); background: rgba(216, 107, 129, 0.15); }
+        .gallery-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        .gallery-caption {
+            font-size: 0.85rem;
+            margin-top: 6px;
+            color: #ffd1dc;
+            font-style: italic;
+            pointer-events: none;
+        }
+
+        /* ARANJAMENT DIFERIT IN PARTEA 2 (CRACIUN): POLAROID + FILMSTRIP */
+        .xmas-gallery-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .xmas-polaroid-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .xmas-polaroid {
+            background: #fff9eb;
+            color: #2b181d;
+            padding: 8px 8px 20px;
+            border-radius: 6px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+        .xmas-polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .xmas-polaroid:nth-child(even) { transform: rotate(2deg); }
+        .xmas-polaroid:active { transform: scale(0.97) rotate(0deg); }
+        .xmas-polaroid img {
+            width: 100%;
+            height: 132px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .xmas-polaroid .gallery-caption {
+            color: #7a1c2e;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.05rem;
+            font-style: normal;
+            font-weight: 600;
+        }
+        .xmas-filmstrip {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px;
+            background: #0d1714;
+            border: 2px dashed rgba(247, 208, 112, 0.55);
+            border-radius: 14px;
+        }
+        .xmas-film-item {
+            min-width: 120px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .xmas-film-item img {
+            width: 120px;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(247, 208, 112, 0.4);
+        }
+        .xmas-film-item .gallery-caption {
+            color: #ffe8a3;
+            font-size: 0.76rem;
+        }
+
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+        .lightbox-modal.active { display: flex; }
+        .lightbox-content {
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 25px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: popIn 0.3s ease;
+            color: #5a3e43;
+        }
+        body.love-dark-mode .lightbox-content {
+            background: #250b11;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            color: #ffd1dc;
+        }
+        body.xmas-mode .lightbox-content {
+            background: #14362c;
+            border: 1px solid rgba(247, 208, 112, 0.45);
+            color: #fff3d6;
+        }
+        .lightbox-content img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #d86b81;
+            font-weight: bold;
+        }
+        .lightbox-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #d86b81;
+        }
+        body.love-dark-mode .lightbox-text { color: #ff8da1; }
+        body.xmas-mode .lightbox-text { color: #f7d070; }
+
+        .floating-heart {
+            position: fixed;
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 4s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
 </head>
 <body>
 
-  <canvas id="snow-canvas"></canvas>
+    <canvas id="snow-canvas"></canvas>
+    <div class="music-toggle-btn" id="floating-music-btn" onclick="toggleFloatingPlay()">🎵</div>
 
-  <!-- ECRAN PIN -->
-  <div id="pin-screen">
-    <div class="pin-card">
-      <h2 style="font-family:'Playfair Display',serif;color:var(--accent-light);">Acces Secret</h2>
-      <p style="font-size:0.8rem;color:var(--text-muted);margin:6px 0 16px;">Introdu PIN-ul aniversării (1310)</p>
-      <div class="pin-dots" id="dots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
-      <div class="keypad">
-        <button class="key-btn" onclick="press('1')">1</button><button class="key-btn" onclick="press('2')">2</button><button class="key-btn" onclick="press('3')">3</button>
-        <button class="key-btn" onclick="press('4')">4</button><button class="key-btn" onclick="press('5')">5</button><button class="key-btn" onclick="press('6')">6</button>
-        <button class="key-btn" onclick="press('7')">7</button><button class="key-btn" onclick="press('8')">8</button><button class="key-btn" onclick="press('9')">9</button>
-        <button class="key-btn" onclick="clearPin()">C</button><button class="key-btn" onclick="press('0')">0</button><button class="key-btn" onclick="backspace()">⌫</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SITE-UL ORIGINAL -->
-  <main id="main-content">
-    <header class="hero">
-      <div class="badge" id="badge-txt">Aniversarea Noastră • 1 An</div>
-      <h1 id="title-txt">Pentru Diana</h1>
-      <p id="subtitle-txt">Fiecare zi din ultimul an a fost un cadou. Iată colțul nostru.</p>
-    </header>
-
-    <!-- CRONOMETRU -->
-    <section class="card">
-      <h3 class="sec-title">Timpul Nostru Împreună</h3>
-      <div class="timer">
-        <div class="t-box"><span class="t-num" id="d">0</span><span class="t-lbl">Zile</span></div>
-        <div class="t-box"><span class="t-num" id="h">0</span><span class="t-lbl">Ore</span></div>
-        <div class="t-box"><span class="t-num" id="m">0</span><span class="t-lbl">Min</span></div>
-        <div class="t-box"><span class="t-num" id="s">0</span><span class="t-lbl">Sec</span></div>
-      </div>
-    </section>
-
-    <!-- PLAYER -->
-    <section class="card" id="player-card">
-      <h3 class="sec-title">Coloana Noastră Sonoră</h3>
-      <div class="player-box">
-        <div class="vinyl" id="vinyl">🎵</div>
-        <div class="song-name" id="song-label">Leo de la Roșiori – Prism</div>
-        <div class="progress-wrap">
-          <span id="cur-time">0:00</span>
-          <div class="progress-bar" id="prog-bar"><div class="progress-fill" id="prog-fill"></div></div>
-          <span id="tot-time">0:00</span>
+    <!-- ECRANUL 0: REGULI -->
+    <div id="screen-rules" class="screen active">
+        <div class="rules-card">
+            <h1 class="rules-title">Reguli importante ♥</h1>
+            <ul class="rules-list">
+                <li>💡 <b>1.</b> Setează luminozitatea ecranului la maxim.</li>
+                <li>🔊 <b>2.</b> Setează volumul telefonului la un sfert.</li>
+                <li>😊 <b>3.</b> Zâmbește înainte să începi!</li>
+                <li>✨ <b>4.</b> Fii foarte atentă la tot ce va urma...</li>
+            </ul>
+            <br>
+            <button class="btn-next-step" onclick="goToMusicScreen()">Am înțeles ➔</button>
         </div>
-        <button class="play-btn" id="play-btn" onclick="togglePlay()">▶ Pornește Muzica</button>
-      </div>
-      <audio id="audio" src="melodie.mp3" preload="auto"></audio>
-    </section>
+    </div>
 
-    <!-- GALERIE FOTO -->
-    <section class="card">
-      <h3 class="sec-title">Amintirile Noastre</h3>
-      <div class="photo-grid">
-        <div class="polaroid"><img src="poza1.jpg" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'"><span>Noi</span></div>
-        <div class="polaroid"><img src="poza2.jpg" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80'"><span>Zâmbete</span></div>
-        <div class="polaroid"><img src="poza3.jpg" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80'"><span>Clipa</span></div>
-        <div class="polaroid"><img src="poza4.jpg" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80'"><span>Mereu</span></div>
-      </div>
-    </section>
+    <!-- ECRANUL NOU: PLAYER MUZICĂ ÎNAINTE DE PIN -->
+    <div id="screen-music" class="screen">
+        <div class="music-card">
+            <h2 id="music-heading" style="font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: #d86b81; margin-bottom: 5px;">Muzica Noastră ♥</h2>
+            
+            <div class="vinyl" id="vinyl-disk">
+                <div class="vinyl-cover">
+                    <div class="vinyl-inner"></div>
+                </div>
+            </div>
+            
+            <div class="song-title" id="song-title">Dacă tu n-ai fi</div>
+            <div class="song-artist" id="song-artist">Leo de la Roșiori (Concert Evolution Live 2024)</div>
 
-    <!-- SCRISORI -->
-    <section class="card">
-      <h3 class="sec-title">Scrisorile Tale</h3>
-      <div class="letter-tabs">
-        <button class="tab active" onclick="switchLetter(0, this)">1</button>
-        <button class="tab" onclick="switchLetter(1, this)">2</button>
-        <button class="tab" onclick="switchLetter(2, this)">3</button>
-      </div>
-      <div class="letter-paper" id="letter-content"></div>
-    </section>
+            <div class="progress-wrapper" id="progress-wrapper" onclick="seekAudio(event)" ontouchstart="seekAudioTouch(event)" ontouchmove="seekAudioTouch(event)">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="time-stamps">
+                <span id="current-time">0:00</span>
+                <span id="total-duration">0:00</span>
+            </div>
 
-    <!-- BUTONUL FA UPDATE (TRANSFORMA SITE-UL IN CRACIUN) -->
-    <section class="card update-section">
-      <h3 class="sec-title" id="upd-head">Surpriza de Final</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);" id="upd-sub">Ai ajuns la sfârșitul poveștii de un an. Dar mai urmează ceva.</p>
-      <button class="update-btn" id="upd-btn" onclick="triggerUpdate()">✨ Fă Update</button>
-    </section>
-  </main>
+            <div class="player-controls">
+                <button class="btn-control" onclick="skipTime(-10)">-10s</button>
+                <button class="btn-control play-btn" id="play-btn" onclick="togglePlay()">▶</button>
+                <button class="btn-control" onclick="skipTime(10)">+10s</button>
+            </div>
 
-  <script>
-    const CORRECT_PIN = "1310";
-    let inputPin = "";
-    let isXmas = false;
-    let activeLetter = 0;
+            <p class="hint-text" id="music-hint">Dă play să înceapă magia 🎵</p>
 
-    // Conținut Original (1 an)
-    const origLetters = [
-      "Draga mea Diana, primul nostru an a fost un vis. Îți mulțumesc pentru fiecare zi în care m-ai făcut să zâmbesc și pentru tot ce am construit împreună.",
-      "Diana, nu există cuvinte să descriu cât de mult însemni pentru mine. Ești sprijinul meu, fericirea mea și locul meu preferat de pe pământ.",
-      "Iubirea mea, am creat acest site ca să rămână scrisă povestea noastră. Dar un an este doar începutul. Te iubesc enorm!"
-    ];
+            <button class="btn-next-step" onclick="goToPinScreen()">Next ➔</button>
+        </div>
+    </div>
 
-    // Conținut Crăciun (după Update)
-    const xmasLetters = [
-      "Crăciun Fericit, Diana! A venit update-ul de iarnă și, sincer, cel mai frumos cadou de sub brad îl am deja de un an: pe tine.",
-      "De sărbători, îți mulțumesc că îmi ții mereu de cald în suflet. Lângă tine, orice zi de iarnă devine magică și plină de lumină.",
-      "Iubirea mea, în prag de sărbători privesc în urmă și știu un singur lucru: vreau să rămânem mereu exact așa, tu cu mine de mână, prin toate iernile care vor veni."
-    ];
+    <!-- SCENA 1: CODUL SECRET -->
+    <div id="screen-pin" class="screen">
+        <div class="pin-container">
+            <div class="pin-header">
+                <div class="photo-frame-single" id="pin-photo-single"></div>
+            </div>
+            <h2 class="pin-title">Enter our secret code ♥</h2>
+            <p class="pin-subtitle" id="pin-status">⚠️ Introdu codul secret pentru deblocare</p>
+            
+            <div class="pin-dots">
+                <div class="dot" id="dot1"></div>
+                <div class="dot" id="dot2"></div>
+                <div class="dot" id="dot3"></div>
+                <div class="dot" id="dot4"></div>
+                <div class="dot" id="dot5"></div>
+                <div class="dot" id="dot6"></div>
+                <div class="dot" id="dot7"></div>
+                <div class="dot" id="dot8"></div>
+            </div>
+            
+            <div class="keypad" id="keypad">
+                <button class="key" onclick="pressKey(1)">1</button>
+                <button class="key" onclick="pressKey(2)">2</button>
+                <button class="key" onclick="pressKey(3)">3</button>
+                <button class="key" onclick="pressKey(4)">4</button>
+                <button class="key" onclick="pressKey(5)">5</button>
+                <button class="key" onclick="pressKey(6)">6</button>
+                <button class="key" onclick="pressKey(7)">7</button>
+                <button class="key" onclick="pressKey(8)">8</button>
+                <button class="key" onclick="pressKey(9)">9</button>
+                <button class="key" onclick="clearPIN()">⌫</button>
+                <button class="key" onclick="pressKey(0)">0</button>
+            </div>
+        </div>
+    </div>
 
-    function press(n) {
-      if (inputPin.length >= 4) return;
-      inputPin += n;
-      renderDots();
-      if (inputPin.length === 4) {
-        if (inputPin === CORRECT_PIN) {
-          setTimeout(showSite, 150);
-        } else {
-          document.getElementById('dots').classList.add('shake');
-          setTimeout(() => { document.getElementById('dots').classList.remove('shake'); clearPin(); }, 400);
+    <!-- SCENA 2: CADOURILE -->
+    <div id="screen-gifts" class="screen">
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 3rem; color: #d86b81;">You unlocked it!</h1>
+        <p style="color: #888;">Alege un cadou ♥</p>
+        
+        <div class="gifts-grid">
+            <div class="gift-box" onclick="goToLetterFromGift()">
+                <div class="gift-icon">🎁</div>
+            </div>
+            <div class="gift-box" onclick="goToLetterFromGift()">
+                <div class="gift-icon">🎁</div>
+            </div>
+            <div class="gift-box" onclick="goToLetterFromGift()">
+                <div class="gift-icon">🎁</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCENA 3: SCRISOARE DE DRAGOSTE -->
+    <div id="screen-letter" class="screen">
+        <h2 id="letter-heading" style="font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: #d86b81;">Pentru sufletul meu ♥</h2>
+        
+        <div class="envelope-container">
+            <p class="click-hint" id="envelope-hint">Deschide plicul ✨</p>
+
+            <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+                <div class="envelope-back"></div>
+                <div class="letter">
+                    <p id="letter-text">
+                        Draga mea,<br><br>
+                        Privind în urmă, îmi dau seama cât de departe am ajuns amândoi. Am avut parte de momente absolut minunate unul lângă celălalt, pline de zâmbete și bucurie, dar am trecut împreună și prin momente grele. Cu toate acestea, am ales de fiecare dată să rămânem unul lângă altul și să depășim orice obstacol.<br><br>
+                        Sunt nespus de fericit lângă tine și îți mulțumesc pentru tot ce ești. Te iubesc atât de mult și îmi doresc să scriem în continuare cele mai frumoase amintiri împreună! ♥
+                    </p>
+                </div>
+                <div class="envelope-pocket"></div>
+                <div class="envelope-flap"></div>
+            </div>
+        </div>
+
+        <button class="btn-next-step" id="btn-finish-letter" style="display: none; margin-top: 35px;" onclick="goToThemePrompt()">Next ➔</button>
+    </div>
+
+    <!-- ECRANUL PROMPT TEMA -->
+    <div id="screen-theme-prompt" class="screen">
+        <div class="theme-card">
+            <h1 class="theme-title" id="theme-card-title">Te doare ochii, hmm? Na, schimba tema! 🌙</h1>
+            <p class="theme-text" id="theme-card-text">
+                Apasă pe butonul de mai jos pentru a trece pe **Tema Love**, creată special pentru tine, să fie mai odihnitor pentru ochișorii tăi frumoși! ♥
+            </p>
+            <button class="btn-next-step" id="btn-change-theme" onclick="applyLoveTheme()">Schimbă tema ✨</button>
+            <button class="btn-next-step" id="btn-after-theme-next" style="display: none; margin-top: 20px;" onclick="goToGallery()">Vezi amintirile noastre ➔</button>
+        </div>
+    </div>
+
+    <!-- ECRAN NOU: GALERIA FOTO -->
+    <div id="screen-gallery" class="screen">
+        <div class="theme-card">
+            <h1 class="theme-title" id="gallery-heading">Amintirile Noastre ♥</h1>
+            <p class="theme-text" style="font-size: 0.95rem;">Apasă pe orice poză s-o vezi mai mare ✨</p>
+            
+            <div class="gallery-grid" id="gallery-part1">
+                <div class="gallery-card" onclick="openLightbox('IMG_3844.jpeg', 'Râsete și momente nebune 🤪')">
+                    <img src="IMG_3844.jpeg" alt="Amintire 1">
+                    <div class="gallery-caption">Râsete și momente nebune 🤪</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3845.jpeg', 'Mereu cu zâmbetul pe buze ✨')">
+                    <img src="IMG_3845.jpeg" alt="Amintire 2">
+                    <div class="gallery-caption">Mereu cu zâmbetul pe buze ✨</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3846.jpeg', 'Lângă tine în fiecare seară 🌙')">
+                    <img src="IMG_3846.jpeg" alt="Amintire 3">
+                    <div class="gallery-caption">Lângă tine în fiecare seară 🌙</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3850.jpeg', 'Plimbările noastre drage 🌿')">
+                    <img src="IMG_3850.jpeg" alt="Amintire 4">
+                    <div class="gallery-caption">Plimbările noastre drage 🌿</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3848.jpeg', 'Vibe-ul nostru unic ✌️')">
+                    <img src="IMG_3848.jpeg" alt="Amintire 5">
+                    <div class="gallery-caption">Vibe-ul nostru unic ✌️</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3849.jpeg', 'Săruturi dulci 💋')">
+                    <img src="IMG_3849.jpeg" alt="Amintire 6">
+                    <div class="gallery-caption">Săruturi dulci 💋</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3850.jpeg', 'Cea mai frumoasă zi ☀️')">
+                    <img src="IMG_3850.jpeg" alt="Amintire 7">
+                    <div class="gallery-caption">Cea mai frumoasă zi ☀️</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3851.jpeg', 'Iubirea mea pură ♥')">
+                    <img src="IMG_3851.jpeg" alt="Amintire 8">
+                    <div class="gallery-caption">Iubirea mea pură ♥</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3852.jpeg', 'Pentru totdeauna noi doi 💑')">
+                    <img src="IMG_3852.jpeg" alt="Amintire 9">
+                    <div class="gallery-caption">Pentru totdeauna noi doi 💑</div>
+                </div>
+                <div class="gallery-card" onclick="openLightbox('IMG_3853.jpeg', 'Strânși în brațe ca în prima zi 🤗')">
+                    <img src="IMG_3853.jpeg" alt="Amintire 10">
+                    <div class="gallery-caption">Strânși în brațe ca în prima zi 🤗</div>
+                </div>
+            </div>
+
+            <div class="xmas-gallery-layout" id="gallery-part2" style="display: none;">
+                <div class="xmas-polaroid-row">
+                    <div class="xmas-polaroid" onclick="openLightbox('IMG_3844.jpeg', 'Râsete sub luminițe 🎄')">
+                        <img src="IMG_3844.jpeg" alt="Crăciun 1">
+                        <div class="gallery-caption">Râsete sub luminițe 🎄</div>
+                    </div>
+                    <div class="xmas-polaroid" onclick="openLightbox('IMG_3845.jpeg', 'Zâmbet de Ajun ✨')">
+                        <img src="IMG_3845.jpeg" alt="Crăciun 2">
+                        <div class="gallery-caption">Zâmbet de Ajun ✨</div>
+                    </div>
+                    <div class="xmas-polaroid" onclick="openLightbox('IMG_3846.jpeg', 'Seară caldă de iarnă 🕯️')">
+                        <img src="IMG_3846.jpeg" alt="Crăciun 3">
+                        <div class="gallery-caption">Seară caldă de iarnă 🕯️</div>
+                    </div>
+                    <div class="xmas-polaroid" onclick="openLightbox('IMG_3853.jpeg', 'Tu cu mine de mână ❄️')">
+                        <img src="IMG_3853.jpeg" alt="Crăciun 4">
+                        <div class="gallery-caption">Tu cu mine de mână ❄️</div>
+                    </div>
+                </div>
+                <div class="xmas-filmstrip">
+                    <div class="xmas-film-item" onclick="openLightbox('IMG_3850.jpeg', 'Cadoul meu de sub brad 🎁')">
+                        <img src="IMG_3850.jpeg" alt="Film 1">
+                        <div class="gallery-caption">Cadoul meu 🎁</div>
+                    </div>
+                    <div class="xmas-film-item" onclick="openLightbox('IMG_3848.jpeg', 'Vibe de sărbători 🎅')">
+                        <img src="IMG_3848.jpeg" alt="Film 2">
+                        <div class="gallery-caption">Vibe de iarnă 🎅</div>
+                    </div>
+                    <div class="xmas-film-item" onclick="openLightbox('IMG_3849.jpeg', 'Sub vâsc 💋')">
+                        <img src="IMG_3849.jpeg" alt="Film 3">
+                        <div class="gallery-caption">Sub vâsc 💋</div>
+                    </div>
+                    <div class="xmas-film-item" onclick="openLightbox('IMG_3851.jpeg', 'Iubirea mea de Crăciun ♥')">
+                        <img src="IMG_3851.jpeg" alt="Film 4">
+                        <div class="gallery-caption">Inima mea ♥</div>
+                    </div>
+                    <div class="xmas-film-item" onclick="openLightbox('IMG_3852.jpeg', 'Încă o iarnă împreună 🥂')">
+                        <img src="IMG_3852.jpeg" alt="Film 5">
+                        <div class="gallery-caption">Împreună 🥂</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-next-step" onclick="goToFinalScreen()">Ultimul mesaj ➔</button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL PENTRU FIECARE POZĂ -->
+    <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <img id="lightbox-img" src="" alt="Zoom poză">
+            <div class="lightbox-text" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- ECRAN FINAL -->
+    <div id="screen-final" class="screen">
+        <div class="theme-card">
+            <h1 class="theme-title" id="final-title" style="font-size: 2.8rem; color: #ff8da1;">Un an cu tine... ♥</h1>
+            <p class="theme-text" id="final-text" style="font-size: 1.15rem; line-height: 1.8; margin: 20px 0;">
+                S-au scurs 365 de zile de când lumea mea a căpătat un sens cu totul nou. 
+                Îți mulțumesc pentru fiecare îmbrățișare în care m-ai strâns atât de strâns încât au dispărut toate grijile, pentru fiecare râset împărtășit și pentru liniștea pe care o găsesc doar când sunt lângă tine.<br><br>
+                Ești acasă, ești nebunia mea frumoasă și ești cel mai de preț lucru din viața mea. La mulți ani de la primul nostru an... și abia aștept tot ce urmează doar noi doi. 🥂✨
+            </p>
+            <div id="final-footer" style="font-size: 2rem; margin-top: 15px;">infinity & beyond ♥</div>
+
+            <button class="btn-update-xmas" id="btn-do-update" onclick="startChristmasUpdate()">Fă Update 🎄</button>
+            <button class="btn-next-step" id="btn-replay-xmas" style="display: none; margin-top: 18px;" onclick="replayChristmasPart()">Reia partea de Crăciun ➔</button>
+        </div>
+    </div>
+
+    <audio id="audio-player" src="melodie.mp3" preload="auto"></audio>
+
+    <script>
+        let isChristmasPart = false;
+
+        const xmasLetterHTML = `
+            Crăciun Fericit, sufletul meu 🎄,<br><br>
+            A venit și primul nostru Crăciun împreună și, sincer, nu îmi mai doresc nimic sub brad pentru că cel mai frumos cadou e deja lângă mine: tu.<br><br>
+            Îți mulțumesc pentru fiecare seară geroasă în care m-ai încălzit cu un zâmbet. Să avem un Crăciun magic — tu cu mine de mână și atât! ♥
+        `;
+
+        const xmasFinalHTML = `
+            Un an cu tine și primul nostru Crăciun împreună... 🎄<br><br>
+            Afara ninge, dar lângă tine e mereu cald. Îți mulțumesc că ești acasă, că mă ții de mână și că transformi fiecare sărbătoare într-o poveste pe care o vreau la nesfârșit.<br><br>
+            Crăciun Fericit, iubirea mea! Tu cu mine de mână și atât. 🥂✨
+        `;
+
+        window.onload = function() {
+            const singleFrame = document.getElementById('pin-photo-single');
+            if (singleFrame) {
+                singleFrame.style.backgroundImage = "url('IMG_3853.jpeg')";
+            }
+            initSnowCanvas();
+        };
+
+        function openLightbox(imgSrc, captionText) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').innerText = captionText;
+            document.getElementById('lightbox').classList.add('active');
         }
-      }
-    }
-    function backspace() { inputPin = inputPin.slice(0, -1); renderDots(); }
-    function clearPin() { inputPin = ""; renderDots(); }
-    function renderDots() {
-      document.querySelectorAll('.pin-dot').forEach((d, i) => d.classList.toggle('filled', i < inputPin.length));
-    }
-    function showSite() {
-      document.getElementById('pin-screen').style.opacity = '0';
-      setTimeout(() => {
-        document.getElementById('pin-screen').style.display = 'none';
-        document.getElementById('main-content').classList.add('visible');
-      }, 500);
-    }
 
-    // Cronometru din 13 Octombrie 2025
-    const start = new Date("2025-10-13T00:00:00").getTime();
-    setInterval(() => {
-      const diff = Math.max(0, Date.now() - start);
-      document.getElementById('d').textContent = Math.floor(diff / 86400000);
-      document.getElementById('h').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
-      document.getElementById('m').textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
-      document.getElementById('s').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
-    }, 1000);
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
 
-    // Scrisori
-    function switchLetter(idx, btn) {
-      activeLetter = idx;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const list = isXmas ? xmasLetters : origLetters;
-      document.getElementById('letter-content').innerHTML = `<strong>${isXmas ? "🎄 Crăciun Fericit 🎄" : "❤️ Povestea Noastră ❤️"}</strong><br><br>${list[idx]}<div class="sign">Al tău, Felix ❤️</div>`;
-    }
-    switchLetter(0, document.querySelector('.tab'));
+        function goToMusicScreen() {
+            document.getElementById('screen-rules').classList.remove('active');
+            document.getElementById('screen-music').classList.add('active');
+        }
 
-    // Audio
-    const audio = document.getElementById('audio');
-    const playBtn = document.getElementById('play-btn');
-    const vinyl = document.getElementById('vinyl');
-    function togglePlay() {
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        playBtn.textContent = "⏸ Pauză";
-        vinyl.classList.add('spinning');
-      } else {
-        audio.pause();
-        playBtn.textContent = "▶ Pornește Muzica";
-        vinyl.classList.remove('spinning');
-      }
-    }
-    audio.ontimeupdate = () => {
-      if (audio.duration) {
-        document.getElementById('prog-fill').style.width = (audio.currentTime / audio.duration) * 100 + "%";
-        document.getElementById('cur-time').textContent = formatTime(audio.currentTime);
-        document.getElementById('tot-time').textContent = formatTime(audio.duration);
-      }
-    };
-    document.getElementById('prog-bar').onclick = (e) => {
-      if (!audio.duration) return;
-      audio.currentTime = ((e.clientX - e.currentTarget.getBoundingClientRect().left) / e.currentTarget.offsetWidth) * audio.duration;
-    };
-    function formatTime(t) { return `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`; }
+        function goToPinScreen() {
+            document.getElementById('screen-music').classList.remove('active');
+            document.getElementById('screen-pin').classList.add('active');
+        }
 
-    // MAGIA DE UPDATE --> CRACIUN
-    function triggerUpdate() {
-      if (isXmas) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      isXmas = true;
-      document.body.classList.add('xmas-mode');
+        const SECRET_PIN = "13102025";
+        let enteredPIN = "";
+        let attemptCount = 0;
+        let isInputLocked = false;
+        let heartInterval = null;
 
-      document.getElementById('badge-txt').textContent = "Ediția de Crăciun • Tu cu mine de mână";
-      document.getElementById('title-txt').textContent = "Crăciun Fericit, Diana";
-      document.getElementById('subtitle-txt').textContent = "Aceleași amintiri, aceeași iubire — acum în haine de sărbătoare.";
-      document.getElementById('song-label').textContent = "Rareș – Tu cu mine de mână";
-      document.getElementById('upd-head').textContent = "Update Finalizat! 🎄❤️";
-      document.getElementById('upd-sub').textContent = "Site-ul este acum în modul de Crăciun. Melodia s-a schimbat sus.";
-      document.getElementById('upd-btn').textContent = "↑ Mergi sus";
+        function setKeypadLocked(locked) {
+            isInputLocked = locked;
+            const keys = document.querySelectorAll('.key');
+            keys.forEach(key => {
+                if (locked) { key.classList.add('disabled'); } 
+                else { key.classList.remove('disabled'); }
+            });
+        }
 
-      // Reîncarcă scrisorile pe Crăciun
-      switchLetter(activeLetter, document.querySelectorAll('.tab')[activeLetter]);
+        function pressKey(num) {
+            if (isInputLocked) return;
+            if (enteredPIN.length < 8) {
+                enteredPIN += num;
+                updateDots();
+                if (enteredPIN.length === 8) { setTimeout(checkPIN, 200); }
+            }
+        }
 
-      // Schimbă melodia cu cea de la Rareș
-      audio.pause();
-      audio.src = "rates-tu-cu-mine-de-mana.mp3";
-      audio.load();
-      audio.play().then(() => {
-        playBtn.textContent = "⏸ Pauză";
-        vinyl.classList.add('spinning');
-      }).catch(() => {});
+        function clearPIN() {
+            if (isInputLocked) return;
+            enteredPIN = "";
+            updateDots();
+        }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+        function updateDots() {
+            for (let i = 1; i <= 8; i++) {
+                const dot = document.getElementById(`dot${i}`);
+                if (i <= enteredPIN.length) { dot.classList.add('filled'); } 
+                else { dot.classList.remove('filled'); }
+            }
+        }
 
-    // Ninsoare subtilă
-    const c = document.getElementById('snow-canvas'), ctx = c.getContext('2d');
-    let w = c.width = innerWidth, h = c.height = innerHeight;
-    onresize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-    const pts = Array.from({length: 50}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2.5+1, s:Math.random()*1+0.3}));
-    (function loop() {
-      ctx.clearRect(0,0,w,h);
-      ctx.fillStyle = isXmas ? "rgba(255,250,240,0.8)" : "rgba(235,110,150,0.25)";
-      pts.forEach(p => {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
-        p.y += p.s * (isXmas ? 1.5 : 0.5);
-        if (p.y > h) { p.y = -5; p.x = Math.random()*w; }
-      });
-      requestAnimationFrame(loop);
-    })();
-  </script>
+        function checkPIN() {
+            attemptCount++;
+            if (attemptCount === 1) {
+                alert("❌ Cod incorect! Mai ai doar 1 încercare!");
+                document.getElementById("pin-status").innerText = "⚠️ Mai ai 1 încercare!";
+                clearPIN();
+            } else if (attemptCount === 2) {
+                alert("❌ Cod incorect! Cadourile s-au blocat!");
+                document.getElementById("pin-status").innerText = "";
+                clearPIN();
+                setKeypadLocked(true);
+                setTimeout(() => {
+                    document.getElementById("pin-status").innerText = "Sistemul ți-a oferit totuși încă 2 încercări de salvare.";
+                    setKeypadLocked(false);
+                }, 7000);
+            } else {
+                if (enteredPIN === SECRET_PIN) {
+                    document.getElementById('screen-pin').classList.remove('active');
+                    document.getElementById('screen-gifts').classList.add('active');
+                } else {
+                    alert("❌ Cod greșit! Mai încearcă!");
+                    clearPIN();
+                }
+            }
+        }
+
+        const audio = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const floatingMusicBtn = document.getElementById('floating-music-btn');
+        const vinyl = document.getElementById('vinyl-disk');
+        const progressFill = document.getElementById('progress-fill');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalDurationEl = document.getElementById('total-duration');
+
+        function togglePlay() {
+            if (audio.paused) {
+                if (!isChristmasPart && audio.currentTime < 5) {
+                    audio.currentTime = 60; // Sare automat la minutul 1:00 doar în Partea 1
+                }
+                audio.play().catch(() => {});
+                updateMusicUI(true);
+            } else {
+                audio.pause();
+                updateMusicUI(false);
+            }
+        }
+
+        function toggleFloatingPlay() { togglePlay(); }
+
+        function updateMusicUI(isPlaying) {
+            if (isPlaying) {
+                playBtn.innerText = "⏸";
+                floatingMusicBtn.innerText = isChristmasPart ? "🎄" : "🔊";
+                floatingMusicBtn.classList.add('playing');
+                vinyl.classList.add('spinning');
+            } else {
+                playBtn.innerText = "▶";
+                floatingMusicBtn.innerText = isChristmasPart ? "🎄" : "🎵";
+                floatingMusicBtn.classList.remove('playing');
+                vinyl.classList.remove('spinning');
+            }
+        }
+
+        function skipTime(seconds) { audio.currentTime += seconds; }
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = pct + '%';
+                currentTimeEl.innerText = formatTime(audio.currentTime);
+                totalDurationEl.innerText = formatTime(audio.duration);
+            }
+        });
+
+        function seekAudio(event) {
+            const wrapper = document.getElementById('progress-wrapper');
+            const rect = wrapper.getBoundingClientRect();
+            if (audio.duration) { audio.currentTime = ((event.clientX - rect.left) / rect.width) * audio.duration; }
+        }
+
+        function seekAudioTouch(event) {
+            event.preventDefault();
+            const wrapper = document.getElementById('progress-wrapper');
+            const rect = wrapper.getBoundingClientRect();
+            let pos = event.touches[0].clientX - rect.left;
+            if (pos < 0) pos = 0; if (pos > rect.width) pos = rect.width;
+            if (audio.duration) { audio.currentTime = (pos / rect.width) * audio.duration; }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function goToLetterFromGift() {
+            document.getElementById('screen-gifts').classList.remove('active');
+            document.getElementById('screen-letter').classList.add('active');
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelope').classList.add('open');
+            document.getElementById('envelope-hint').style.opacity = '0';
+            setTimeout(() => { document.getElementById('btn-finish-letter').style.display = 'inline-block'; }, 1000);
+        }
+
+        function goToThemePrompt() {
+            document.getElementById('screen-letter').classList.remove('active');
+            document.getElementById('screen-theme-prompt').classList.add('active');
+        }
+
+        function applyLoveTheme() {
+            document.body.classList.add('love-dark-mode');
+            document.getElementById('theme-card-text').innerHTML = "Acum totul este perfect! Să nu uiți niciodată cât de mult te iubesc! ♥";
+            document.getElementById('btn-change-theme').style.display = 'none';
+            document.getElementById('btn-after-theme-next').style.display = 'inline-block';
+
+            if (!heartInterval) {
+                heartInterval = setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerText = isChristmasPart ? '❄️' : '♥';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => { heart.remove(); }, 4000);
+                }, 300);
+            }
+        }
+
+        function goToGallery() {
+            document.getElementById('screen-theme-prompt').classList.remove('active');
+            document.getElementById('screen-gallery').classList.add('active');
+        }
+
+        function goToFinalScreen() {
+            document.getElementById('screen-gallery').classList.remove('active');
+            document.getElementById('screen-final').classList.add('active');
+        }
+
+        // ================= PARTEA 2: FA UPDATE -> CRACIUN =================
+        function startChristmasUpdate() {
+            isChristmasPart = true;
+            document.body.classList.remove('love-dark-mode');
+            document.body.classList.add('xmas-mode');
+
+            // Schimbă melodia pe Rareș - Tu cu mine de mână
+            audio.pause();
+            audio.currentTime = 0;
+            audio.src = 'rates-tu-cu-mine-de-mana.mp3';
+            audio.load();
+            audio.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+
+            // Actualizează cardul playerului
+            document.getElementById('music-heading').innerText = 'Muzica de Crăciun 🎄';
+            document.getElementById('song-title').innerText = 'Tu cu mine de mână și atât';
+            document.getElementById('song-artist').innerText = 'Rareș • Ediția de Crăciun';
+            document.getElementById('music-hint').innerText = 'Update instalat • Melodia noastră de sărbători ❄️';
+
+            // Actualizează scrisoarea pe Crăciun
+            document.getElementById('letter-heading').innerText = 'Scrisoarea de Crăciun 🎄';
+            document.getElementById('letter-text').innerHTML = xmasLetterHTML;
+
+            // Comută galeria pe aranjamentul de Crăciun (aceleași poze)
+            document.getElementById('gallery-heading').innerText = 'Amintiri de Crăciun 🎄';
+            document.getElementById('gallery-part1').style.display = 'none';
+            document.getElementById('gallery-part2').style.display = 'flex';
+
+            // Actualizează ecranul final
+            document.getElementById('final-title').innerText = 'Crăciun Fericit, Diana 🎄';
+            document.getElementById('final-text').innerHTML = xmasFinalHTML;
+            document.getElementById('final-footer').innerText = 'tu cu mine de mână și atât ❄️♥';
+            document.getElementById('btn-do-update').style.display = 'none';
+            document.getElementById('btn-replay-xmas').style.display = 'inline-block';
+
+            // Intră direct în partea a doua (playerul de Crăciun)
+            document.getElementById('screen-final').classList.remove('active');
+            document.getElementById('screen-music').classList.add('active');
+        }
+
+        function replayChristmasPart() {
+            document.getElementById('screen-final').classList.remove('active');
+            document.getElementById('screen-music').classList.add('active');
+        }
+
+        // Ninsoare în Partea 2
+        function initSnowCanvas() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+            const flakes = Array.from({ length: 65 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 3 + 1.2,
+                s: Math.random() * 1.4 + 0.6,
+                d: Math.random() * 0.8 - 0.4
+            }));
+            (function draw() {
+                ctx.clearRect(0, 0, w, h);
+                if (isChristmasPart) {
+                    ctx.fillStyle = 'rgba(255, 248, 225, 0.85)';
+                    ctx.beginPath();
+                    for (const f of flakes) {
+                        ctx.moveTo(f.x, f.y);
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        f.y += f.s;
+                        f.x += f.d;
+                        if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+                    }
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            })();
+        }
+
+        document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+    </script>
 </body>
 </html>
